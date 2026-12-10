@@ -15,7 +15,7 @@ import Link from "next/link";
 export default function History() {
   const [isOpen, setIsOpen] = useState(false);
   return (
-      <div className="w-full min-h-screen bg-cover bg-center" style={{ backgroundImage: "url('/Fontthree.svg')" }}>
+      <div className="max-w-full min-h-screen bg-cover bg-center" style={{ backgroundImage: "url('/Fonthistory.svg')" }}>
 
         <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[30px]">
 
@@ -27,7 +27,7 @@ export default function History() {
                 <p className="text-[30px] italic text-[#E6B367] font-pt-serif">1683</p>
                 </div>
                 
-                <p className="text-[137px] text-[#F3EAD4] font-semibold font-roboto leading-[0.9]">
+                <p className="text-[137px] text-[#F3EAD4] font-semibold font-roboto leading-[0.8]">
                 <span className="block">КАК ПОЯВИЛСЯ</span>
                 <span className="block">ПАРК</span>
                 </p>

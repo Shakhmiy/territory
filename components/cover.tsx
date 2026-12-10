@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function Cover() {
   return (
-      <div className="w-full min-h-screen bg-cover bg-center" style={{ backgroundImage: "url('/Fontone.svg')" }}>
+      <div className="w-full min-h-screen bg-cover bg-center" style={{ backgroundImage: "url('/Fontcover.svg')" }}>
 
         <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[300px]">
 
@@ -22,12 +22,12 @@ export default function Cover() {
               </p>
             </div>
 
-            <div className="flex flex-row gap-[11px]">
-              <Link href="/" className="font-golos text-base text-[#F1E8D2] flex items-center font-medium">
-                Маршрут
-              </Link>
-              <Image src={Arrow} width={16} height={16} alt="" />
-            </div>
+            <Link href="#map" className="flex justify-center transition-all duration-200 hover:bg-[#1E1E1E]/40 px-2">
+              <div className="flex flex-row gap-[11px]">
+                <p className="font-golos text-base text-[#F1E8D2] flex items-center font-medium">Маршрут</p>
+                 <Image src={Arrow} width={16} height={16} alt="" />
+              </div>
+            </Link>
 
           </div>
 
