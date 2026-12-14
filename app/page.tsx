@@ -1,6 +1,7 @@
 import Cover from "@/components/cover";
 import History from "@/components/history";
 import Map from "@/components/map"
+import About from "@/components/about"
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Cover />
       <Map />
       <History/>
+      <About/>
     </main>
   );
 }
