@@ -252,15 +252,15 @@ export default function Map() {
                                 text-[#D3DDCE]">
                                 {selectedStop.description}
                             </p>
-
-                            <button className="w-full h-[44px] bg-[#E6B367] text-black font-golos text-[13px] justify-between px-2 flex flex-row hover:bg-[#F0C27F] transition-colors font-semibold">
-                                <div className="flex justify-start gap-2">
-                                    <Image src={Headphones} width={16} height={16} alt=""/>
-                                    <p className="flex items-center">Открыть аудиоглаву</p>
-                                </div>
-                                <Image src={Arrow} width={24} height={24} alt=""/>
-                            </button>
-
+                            
+                            
+                            <Link href="#gorddom" className="w-full h-[44px] bg-[#E6B367] text-black font-golos text-[13px] justify-between px-2 flex flex-row hover:bg-[#F0C27F] transition-colors font-semibold">
+                                    <div className="flex justify-start gap-2">
+                                        <Image src={Headphones} width={16} height={16} alt=""/>
+                                        <p className="flex items-center">Открыть аудиоглаву</p>
+                                    </div>
+                                    <Image src={Arrow} width={24} height={24} alt=""/>
+                            </Link>
                         </div>
                     )}
 
