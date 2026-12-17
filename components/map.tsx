@@ -30,6 +30,20 @@ export default function Map() {
   const [selectedStop, setSelectedStop] = useState<Stop | null>(null);
   const [activeTab, setActiveTab] = useState("map");
 
+  const audioLinks: Record<string, string> = {
+  "01": "#gorddom",
+  "02": "#konyshnia",
+  "03": "#pamyat",
+  "04": "#Tsar",
+  "05": "#love",
+  "06": "#dog",
+  "07": "#territory",
+  "08": "#orange",
+  "09": "#ugolock",
+  "10": "#rebellion",
+  "11": "#anderson",
+};
+
   return (
     <div className="max-w-full min-h-screen bg-cover bg-center bg-[#101915]">
 
@@ -253,8 +267,7 @@ export default function Map() {
                                 {selectedStop.description}
                             </p>
                             
-                            
-                            <Link href="#gorddom" className="w-full h-[44px] bg-[#E6B367] text-black font-golos text-[13px] justify-between px-2 flex flex-row hover:bg-[#F0C27F] transition-colors font-semibold">
+                             <Link href={audioLinks[selectedStop.id]} className="w-full h-[44px] bg-[#E6B367] text-black font-golos text-[13px] justify-between px-2 flex flex-row hover:bg-[#F0C27F] transition-colors font-semibold">
                                     <div className="flex justify-start gap-2">
                                         <Image src={Headphones} width={16} height={16} alt=""/>
                                         <p className="flex items-center">Открыть аудиоглаву</p>
@@ -270,94 +283,119 @@ export default function Map() {
                 {activeTab === "list" && (
                     <div className="flex flex-row gap-5">
                         <div className="flex flex-col">
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">01</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Господский дом</p>
-                                    </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">03</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Память о войне</p>
+                                <Link href="#gorddom">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">01</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Господский дом</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">05</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Память любви</p>
+                                <Link href="#pamyat">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">03</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Память о войне</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">07</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Твоя территория</p>
+                                <Link href="#love">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">05</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Память любви</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">09</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Живой уголок</p>
+                                <Link href="#territory">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">07</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Твоя территория</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">11</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Кафе «Андерсон»</p>
+                                <Link href="#ugolock">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">09</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Живой уголок</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
+
+                                <Link href="#anderson"> 
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">11</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Кафе «Андерсон»</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
+                                    </div>
+                                </Link>
                         </div>
                         <div className="flex flex-col">
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">02</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Конюшня</p>
-                                    </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">04</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Царь-гора и экотропа</p>
+                                <Link href="#konyshnia">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">02</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Конюшня</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">06</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Собаки, Пушкин и мосты</p>
+                                <Link href="#Tsar">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">04</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Царь-гора и экотропа</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">08</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Оранжерея</p>
+                                <Link href="#dog">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">06</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Собаки, Пушкин и мосты</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
 
-                                <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
-                                    <div  className="flex flex-row gap-8">
-                                        <p className="flex font-golos text-[13px] text-[#E6B367] items-center">10</p>
-                                        <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Rébellion Clubhouse</p>
+                                <Link href="#orange">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">08</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Оранжерея</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
                                     </div>
-                                    <Image src={ArrowList} width={24} height={24} alt=""/>
-                                </div>
+                                </Link>
+
+                                <Link href="#rebellion">
+                                    <div className="w-[632px] flex flex-row items-center justify-between  border-b border-[#D5DAC1]/25 py-3  transition-all duration-200 hover:bg-[#C5D0BA]/15 px-2">
+                                        <div  className="flex flex-row gap-8">
+                                            <p className="flex font-golos text-[13px] text-[#E6B367] items-center">10</p>
+                                            <p className="font-roboto font-black text-[36px] text-semibold text-[#F5ECD8]">Rébellion Clubhouse</p>
+                                        </div>
+                                        <Image src={ArrowList} width={24} height={24} alt=""/>
+                                    </div>
+                                </Link>
+
                         </div>
                     </div>
                 )}

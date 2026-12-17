@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
-import Strokelf from "@/public/Strokelf.svg"
+import Map from "@/public/map.svg"
 import Audio from "@/public/audio.svg"
 import Play from "@/public/play.svg"
 import Sound from "@/public/sound.svg"
@@ -12,13 +12,15 @@ import Volume from "@/public/volume.svg"
 import Slider from "@/public/slider.svg"
 import Link from "next/link";
 
-export default function History() {
+export default function About() {  
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <main className="w-screen h-screen flex flex-nowrap overflow-x-auto overflow-y-hidden snap-x snap-mandatory scroll-smooth">
+    <>
+    <main className="w-full h-screen flex flex-nowrap overflow-x-auto overflow-y-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         
-        <section id="gorddom" className="min-h-screen snap-start">
-        <div className="min-w-[100vw] h-screen shrink-0 snap-start bg-cover bg-center" style={{ backgroundImage: "url('/Gorddom.svg')" }}>
+        
+        <section id="gorddom" className="min-h-screen snap-start ">
+        <div className="min-w-[100vw] min-h-screen shrink-0 snap-start bg-cover bg-center" style={{ backgroundImage: "url('/Gorddom.svg')" }}>
 
             <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[30px]">
 
@@ -416,7 +418,7 @@ export default function History() {
         </div>
         </section> 
 
-        <section id="anderson" className="min-h-screen snap-start">
+        <section id="love" className="min-h-screen snap-start">
         <div className="min-w-[100vw] h-screen shrink-0 snap-start bg-cover bg-center" style={{ backgroundImage: "url('/anderson.svg')" }}>
 
             <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[30px] ">
@@ -1080,11 +1082,21 @@ export default function History() {
         </div>
         </section>
 
-
-        
-
     </main>
 
-    
+    <div className="w-full h-[65px] bg-cover bg-center bg-[#101915]">
+        <div className="max-w-[1296px] w-full mx-auto px-4 pt-6 flex flex-col gap-[300px]">
+
+        <Link href="#map" >
+            <div className="flex flex-row gap-3 ">
+                <Image src={Map} width={16} height={16} alt="" />
+                <p className="font-golos text-[13px] text-semibold">К карте</p>
+            </div>
+        </Link>
+
+        </div>
+    </div>
+
+    </>
   );
 }
