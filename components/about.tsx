@@ -10,16 +10,69 @@ import Mten from "@/public/mten.svg"
 import Pten from "@/public/pten.svg"
 import Volume from "@/public/volume.svg"
 import Slider from "@/public/slider.svg"
+import Ar from "@/public/ar.svg"
+import Arr from "@/public/arr.svg"
 import Link from "next/link";
 
 export default function About() {  
   const [isOpen, setIsOpen] = useState(false);
+ 
+  const [activeStop, setActiveStop] = useState(0);
+
+  const scrollRef = useRef<HTMLElement | null>(null);
+
+  const goToStop = (index: number) => {
+        const main = scrollRef.current;
+        if (!main) return;
+
+        const sections = main.querySelectorAll("section");
+        const target = sections[index];
+
+        if (!target) return;
+
+        const left =
+            target.getBoundingClientRect().left -
+            main.getBoundingClientRect().left +
+            main.scrollLeft;
+
+        main.scrollTo({
+            left,
+            behavior: "smooth",
+        });
+
+        setActiveStop(index);
+    };
+
+  const handleScroll = () => {
+        const main = scrollRef.current;
+        if (!main) return;
+
+        const sections = Array.from(main.querySelectorAll("section"));
+
+        let closestIndex = 0;
+        let minDistance = Infinity;
+
+        sections.forEach((section, index) => {
+            const distance = Math.abs(
+                section.getBoundingClientRect().left -
+                main.getBoundingClientRect().left
+            );
+
+            if (distance < minDistance) {
+                minDistance = distance;
+                closestIndex = index;
+            }
+        });
+
+        setActiveStop(closestIndex);
+    };
+
   return (
     <>
-    <main className="w-full h-screen flex flex-nowrap overflow-x-auto overflow-y-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <main ref={scrollRef} onScroll={handleScroll} className="w-full h-screen flex flex-nowrap overflow-x-auto overflow-y-auto snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" >
         
         
-        <section id="gorddom" className="min-h-screen snap-start ">
+        <section id="gorddom" className="min-h-screen snap-start shrink-0 ">
         <div className="min-w-[100vw] min-h-screen shrink-0 snap-start bg-cover bg-center" style={{ backgroundImage: "url('/Gorddom.svg')" }}>
 
             <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[30px]">
@@ -419,7 +472,7 @@ export default function About() {
         </section> 
 
         <section id="love" className="min-h-screen snap-start">
-        <div className="min-w-[100vw] h-screen shrink-0 snap-start bg-cover bg-center" style={{ backgroundImage: "url('/anderson.svg')" }}>
+        <div className="min-w-[100vw] h-screen shrink-0 snap-start bg-cover bg-center" style={{ backgroundImage: "url('/love.svg')" }}>
 
             <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[30px] ">
 
@@ -992,7 +1045,7 @@ export default function About() {
 
             <div className="max-w-[1296px] w-full mx-auto px-4 flex flex-col gap-[30px] ">
 
-            <div className="flex flex-row justify-between">
+            <div className="flex flex-row justify-between" >
 
                 <div className="flex flex-col mt-[150px]">
                     
@@ -1084,17 +1137,60 @@ export default function About() {
 
     </main>
 
-    <div className="w-full h-[65px] bg-cover bg-center bg-[#101915]">
-        <div className="max-w-[1296px] w-full mx-auto px-4 pt-6 flex flex-col gap-[300px]">
+    <div className="w-full h-[65px] bg-[#101915]">
+    <div className="max-w-[1296px] w-full h-full mx-auto px-4 flex items-center justify-between">
 
-        <Link href="#map" >
-            <div className="flex flex-row gap-3 ">
+        <Link href="#map">
+            <div className="flex items-center gap-3">
                 <Image src={Map} width={16} height={16} alt="" />
-                <p className="font-golos text-[13px] text-semibold">К карте</p>
+                <p className="font-golos text-[13px] text-[#F0EAD4]">
+                    К карте
+                </p>
             </div>
         </Link>
 
+        <div className="flex items-center gap-[22px]">
+            {Array.from({ length: 11 }).map((_, index) => (
+                <button
+                    key={index}
+                    onClick={() => goToStop(index)}
+                    aria-label={`Остановка ${index + 1}`}
+                    className={`w-[10px] h-[10px] rounded-full transition-all duration-300 ${
+                        activeStop === index
+                            ? "bg-[#E6B367] scale-125"
+                            : "bg-[#929B91] hover:bg-[#D9DECE]"
+                    }`}
+                />
+            ))}
         </div>
+
+        <div className="flex items-center gap-5">
+
+            <button
+                onClick={() => goToStop(Math.max(activeStop - 1, 0))}
+                disabled={activeStop === 0}
+                className="flex items-center gap-2 font-golos text-[13px] font-semibold text-[#F0EAD4] disabled:opacity-40"
+            >
+                <Image src={Arr} width={18} height={18} alt="" />
+                Назад
+            </button>
+
+            <p className="font-golos text-[13px] font-semibold text-[#F0EAD4]">
+                {String(activeStop + 1).padStart(2, "0")} / 11
+            </p>
+
+            <button
+                onClick={() => goToStop(Math.min(activeStop + 1, 10))}
+                disabled={activeStop === 10}
+                className="flex items-center gap-2 font-golos text-[13px] font-semibold text-[#F0EAD4] disabled:opacity-40"
+            >
+                Далее
+                <Image src={Ar} width={18} height={18} alt="" />
+            </button>
+
+        </div>
+
+    </div>
     </div>
 
     </>
